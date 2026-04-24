@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-graph-sandbox"
+version = "1.0.0"
+description = "OpenEnv RL environment for training LLM agents on causal discovery through do-calculus interventions"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Causal Graph Sandbox Team"}
+]
+readme = "README.md"
+
+dependencies = [
+    # Core OpenEnv dependencies
+    "openenv-core[core]>=0.2.2",
+    "fastapi>=0.115.0",
+    "pydantic>=2.0.0",
+    "uvicorn>=0.24.0",
+    "requests>=2.31.0",
+    # Environment-specific
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "fastmcp>=0.1.0",
+]
+
+[project.optional-dependencies]
+training = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "trl>=0.8",
+    "peft>=0.10",
+    "accelerate>=0.28",
+    "datasets>=2.18",
+    "bitsandbytes>=0.43",
+    "wandb",
+]
+viz = [
+    "matplotlib>=3.7",
+    "graphviz>=0.20",
+]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.23",
+    "black>=24.0",
+    "ruff>=0.3",
+]
+all = [
+    "causal-graph-sandbox[training,viz,dev]",
+]
+
+[project.scripts]
+server = "causal_graph_sandbox.server.app:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "causal_graph_sandbox",
+    "causal_graph_sandbox.server",
+    "causal_graph_sandbox.graph_generator",
+    "causal_graph_sandbox.reward",
+    "causal_graph_sandbox.utils",
+]
+package-dir = {"causal_graph_sandbox" = "causal_graph_sandbox"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100

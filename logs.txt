@@ -1,0 +1,1423 @@
+🚀 Starting Autonomous Causal Discovery with Ollama (qwen3:14b)
+Connecting to environment at http://localhost:8888...
+✅ Connected to environment.
+
+📊 Initial Values of All Variables (Before Step 1):
+  - X0: Initial Sample Values = [0.565, 1.199, 0.858, 0.612, 1.028]
+  - X1: Initial Sample Values = [0.139, -0.416, -0.179, 0.087, -0.293]
+  - X2: Initial Sample Values = [0.117, -0.725, -0.386, 0.018, -0.58]
+  - X3: Initial Sample Values = [-1.062, -0.623, -0.583, -0.717, -0.552]
+
+--------------------------------------------------
+🔄 STEP 1
+--------------------------------------------------
+
+📝 PROMPT (Step 1):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 1/50
+- Intervention budget remaining: 20
+- Your current belief graph edges: (empty)
+- Confounder hypotheses: none
+
+Correlations between variables:
+(Discover correlations by observing variables)
+
+Recent action history:
+(none yet)
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 2.2s:
+
+<thinking>
+I need to start by observing the variables to understand their correlations. Observing will help me identify potential relationships between variables, which can guide further interventions. Since I have no current belief graph or correlation data, the first step is to observe one or more variables to gather initial insights.
+</thinking>
+
+{"action_type": "observe", "variable": "X0"}
+
+🛠️  Executing Tool: observe with args: {'variable': 'X0'}
+📊 Action Result Message: Observed X0. Remember: correlation != causation!
+💰 Step Reward: -0.1
+👀 Observation (X0): Initial Mean = 0.675
+📄 Full Environment Data:
+{
+  "variable": "X0",
+  "values_sample": [
+    0.5654851479033616,
+    1.1992887370809713,
+    0.857875269885732,
+    0.6118014279881685,
+    1.0277436559248767,
+    2.8188791559405635,
+    -0.19724582785926736,
+    2.2712639053849273,
+    1.592292452275463,
+    2.350661558946137
+  ],
+  "mean": 0.6749774011948904,
+  "std": 1.0235796639232022,
+  "correlations": {
+    "X0": 1.0,
+    "X1": -0.991,
+    "X2": -0.987,
+    "X3": 0.97
+  },
+  "message": "Observed X0. Remember: correlation != causation!",
+  "step_reward": -0.1
+}
+
+--------------------------------------------------
+🔄 STEP 2
+--------------------------------------------------
+
+📝 PROMPT (Step 2):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 2/50
+- Intervention budget remaining: 20
+- Your current belief graph edges: (empty)
+- Confounder hypotheses: none
+
+Correlations between variables:
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 1: observe({'variable': 'X0'}) -> {"variable": "X0", "values_sample": [0.5654851479033616, 1.1992887370809713, 0.857875269885732, 0.6118014279881685, 1.0277436559248767, 2.8188791559405635, -0.19724582785926736, 2.2712639053849273, 1.592292452275463, 2.350661558946137], "mean": 0.6749774011948904, "std": 1.0235796639232022, "correlations": {"X0": 1.0, "X1": -0.991, "X2": -0.987, "X3": 0.97}, "step_reward": -0.1}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 4.7s:
+
+<thinking>
+The variables X0, X1, X2, and X3 are highly correlated with each other. X0 has a strong negative correlation with X1 and X2, and a strong positive correlation with X3. However, these correlations do not imply causation. To uncover the true causal relationships, I need to perform interventions and observe how the variables respond.
+
+Since X0 is highly correlated with all other variables, it might be a common cause or a direct cause of the other variables. To investigate this, I should intervene on X0 and observe the effects on X1, X2, and X3. This will help me determine whether X0 directly causes changes in the other variables or if there is a confounding factor.
+
+I will start by intervening on X0 and setting its value to 5.0. This will break any incoming causal arrows to X0 and allow me to observe the effects on the other variables.
+</thinking>
+
+{"action_type": "intervene", "variable": "X0", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X0', 'value': 5.0}
+📊 Action Result Message: Intervened on X0=5.0. Variables with large differences are likely caused by X0.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X1: Initial Mean = 0.048, Reflected Mean = -3.435, Difference = -3.483
+  - X2: Initial Mean = -0.044, Reflected Mean = -5.128, Difference = -5.084
+  - X3: Initial Mean = -0.794, Reflected Mean = 1.185, Difference = 1.979
+📄 Full Environment Data:
+{
+  "intervention": "do(X0 = 5.0)",
+  "effects_on_other_variables": {
+    "X1": {
+      "observational_mean": 0.048,
+      "interventional_mean": -3.435,
+      "difference": -3.483,
+      "likely_causal": true
+    },
+    "X2": {
+      "observational_mean": -0.044,
+      "interventional_mean": -5.128,
+      "difference": -5.084,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": 1.185,
+      "difference": 1.979,
+      "likely_causal": true
+    }
+  },
+  "budget_remaining": 19,
+  "message": "Intervened on X0=5.0. Variables with large differences are likely caused by X0.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 3
+--------------------------------------------------
+
+📝 PROMPT (Step 3):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 3/50
+- Intervention budget remaining: 19
+- Your current belief graph edges: (empty)
+- Confounder hypotheses: none
+
+Correlations between variables:
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 1: observe({'variable': 'X0'}) -> {"variable": "X0", "values_sample": [0.5654851479033616, 1.1992887370809713, 0.857875269885732, 0.6118014279881685, 1.0277436559248767, 2.8188791559405635, -0.19724582785926736, 2.2712639053849273, 1.592292452275463, 2.350661558946137], "mean": 0.6749774011948904, "std": 1.0235796639232022, "correlations": {"X0": 1.0, "X1": -0.991, "X2": -0.987, "X3": 0.97}, "step_reward": -0.1}
+Step 2: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.435, "difference": -3.483, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.128, "difference": -5.084, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.185, "difference": 1.979, "likely_causal": true}}, "budget_remaining": 19, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 4.3s:
+
+<thinking>
+From the intervention on X0, we observed significant changes in X1, X2, and X3. Specifically:
+
+- X1 decreased by 3.483 units.
+- X2 decreased by 5.084 units.
+- X3 increased by 1.979 units.
+
+These changes suggest that X0 has a **direct causal effect** on all three variables (X1, X2, and X3). Since the changes are large and the `likely_causal` flag is set to `true`, we can confidently add direct edges from X0 to X1, X0 to X2, and X0 to X3.
+
+We should now proceed to build the graph incrementally by adding these edges.
+</thinking>
+
+{"action_type": "add_edge", "source": "X0", "target": "X1"}
+
+🛠️  Executing Tool: add_edge with args: {'source': 'X0', 'target': 'X1'}
+📊 Action Result Message: Added edge X0 -> X1.
+💰 Step Reward: -0.05
+📄 Full Environment Data:
+{
+  "edge_added": "X0 -> X1",
+  "current_edges": [
+    [
+      "X0",
+      "X1"
+    ]
+  ],
+  "is_dag": true,
+  "message": "Added edge X0 -> X1.",
+  "step_reward": -0.05
+}
+
+--------------------------------------------------
+🔄 STEP 4
+--------------------------------------------------
+
+📝 PROMPT (Step 4):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 4/50
+- Intervention budget remaining: 19
+- Your current belief graph edges: [['X0', 'X1']]
+- Confounder hypotheses: none
+
+Correlations between variables:
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 1: observe({'variable': 'X0'}) -> {"variable": "X0", "values_sample": [0.5654851479033616, 1.1992887370809713, 0.857875269885732, 0.6118014279881685, 1.0277436559248767, 2.8188791559405635, -0.19724582785926736, 2.2712639053849273, 1.592292452275463, 2.350661558946137], "mean": 0.6749774011948904, "std": 1.0235796639232022, "correlations": {"X0": 1.0, "X1": -0.991, "X2": -0.987, "X3": 0.97}, "step_reward": -0.1}
+Step 2: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.435, "difference": -3.483, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.128, "difference": -5.084, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.185, "difference": 1.979, "likely_causal": true}}, "budget_remaining": 19, "step_reward": -1.0}
+Step 3: add_edge({'source': 'X0', 'target': 'X1'}) -> {"edge_added": "X0 -> X1", "current_edges": [["X0", "X1"]], "is_dag": true, "step_reward": -0.05}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 8.2s:
+
+<thinking>
+From the previous steps, we have observed the following:
+
+1. **Strong negative correlation** between X0 and X1 (-0.991), X0 and X2 (-0.987), and a **strong positive correlation** between X0 and X3 (+0.970).
+2. **Intervention on X0** (setting it to 5.0) had **significant effects** on all three variables:
+   - X1 decreased by -3.483 (likely causal).
+   - X2 decreased by -5.084 (likely causal).
+   - X3 increased by +1.979 (likely causal).
+3. We have already **added the edge X0 -> X1** to the graph based on the strong correlation and the intervention results.
+
+Now, we need to determine whether **X0 directly causes X2** and **X0 directly causes X3**. Since the intervention on X0 had a strong effect on both X2 and X3, it is likely that **X0 directly causes both**. However, we must be cautious and ensure that the relationships are **direct** and not **indirect** or due to **confounding**.
+
+The next logical step is to **add the edges X0 -> X2** and **X0 -> X3** to the graph, as the intervention results strongly suggest a **direct causal effect** from X0 to both variables.
+
+We should also consider whether **confounders** might be influencing these relationships, but since the correlation and intervention results are **strong and consistent**, it is more likely that **X0 is a direct cause** of X2 and X3.
+
+Finally, we must ensure that the graph remains a **Directed Acyclic Graph (DAG)**, which it will be if we add these edges correctly.
+</thinking>
+
+{"action_type": "add_edge", "source": "X0", "target": "X2"}
+
+🛠️  Executing Tool: add_edge with args: {'source': 'X0', 'target': 'X2'}
+📊 Action Result Message: Added edge X0 -> X2.
+💰 Step Reward: -0.05
+📄 Full Environment Data:
+{
+  "edge_added": "X0 -> X2",
+  "current_edges": [
+    [
+      "X0",
+      "X1"
+    ],
+    [
+      "X0",
+      "X2"
+    ]
+  ],
+  "is_dag": true,
+  "message": "Added edge X0 -> X2.",
+  "step_reward": -0.05
+}
+
+--------------------------------------------------
+🔄 STEP 5
+--------------------------------------------------
+
+📝 PROMPT (Step 5):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 5/50
+- Intervention budget remaining: 19
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2']]
+- Confounder hypotheses: none
+
+Correlations between variables:
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 1: observe({'variable': 'X0'}) -> {"variable": "X0", "values_sample": [0.5654851479033616, 1.1992887370809713, 0.857875269885732, 0.6118014279881685, 1.0277436559248767, 2.8188791559405635, -0.19724582785926736, 2.2712639053849273, 1.592292452275463, 2.350661558946137], "mean": 0.6749774011948904, "std": 1.0235796639232022, "correlations": {"X0": 1.0, "X1": -0.991, "X2": -0.987, "X3": 0.97}, "step_reward": -0.1}
+Step 2: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.435, "difference": -3.483, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.128, "difference": -5.084, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.185, "difference": 1.979, "likely_causal": true}}, "budget_remaining": 19, "step_reward": -1.0}
+Step 3: add_edge({'source': 'X0', 'target': 'X1'}) -> {"edge_added": "X0 -> X1", "current_edges": [["X0", "X1"]], "is_dag": true, "step_reward": -0.05}
+Step 4: add_edge({'source': 'X0', 'target': 'X2'}) -> {"edge_added": "X0 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"]], "is_dag": true, "step_reward": -0.05}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 7.6s:
+
+<thinking>
+From the previous steps, we have observed the following:
+
+1. **Strong negative correlations** between X0 and X1 (-0.991), X0 and X2 (-0.987), and a **strong positive correlation** between X0 and X3 (+0.970).
+2. **Intervention on X0** (setting it to 5.0) caused significant changes in X1, X2, and X3:
+   - X1 decreased by 3.483 (likely causal).
+   - X2 decreased by 5.084 (likely causal).
+   - X3 increased by 1.979 (likely causal).
+3. We have already added edges from X0 to X1 and X0 to X2, based on the strong evidence from the intervention.
+
+Now, we need to determine whether X0 also **directly causes X3**. The correlation is strong and positive, and the intervention caused a significant increase in X3. This suggests a **direct causal link** from X0 to X3.
+
+However, we must be cautious. The correlation could be due to a **common confounder** or **indirect effects**. To confirm a **direct causal link**, we should **add the edge X0 -> X3** only if we are confident it is a direct effect.
+
+Since the intervention on X0 caused a **clear change in X3**, and the correlation is strong, it is reasonable to **hypothesize a direct causal link** from X0 to X3.
+
+Thus, the next step is to **add the edge X0 -> X3**.
+</thinking>
+
+{"action_type": "add_edge", "source": "X0", "target": "X3"}
+
+🛠️  Executing Tool: add_edge with args: {'source': 'X0', 'target': 'X3'}
+📊 Action Result Message: Added edge X0 -> X3.
+💰 Step Reward: -0.05
+📄 Full Environment Data:
+{
+  "edge_added": "X0 -> X3",
+  "current_edges": [
+    [
+      "X0",
+      "X1"
+    ],
+    [
+      "X0",
+      "X2"
+    ],
+    [
+      "X0",
+      "X3"
+    ]
+  ],
+  "is_dag": true,
+  "message": "Added edge X0 -> X3.",
+  "step_reward": -0.05
+}
+
+--------------------------------------------------
+🔄 STEP 6
+--------------------------------------------------
+
+📝 PROMPT (Step 6):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 6/50
+- Intervention budget remaining: 19
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3']]
+- Confounder hypotheses: none
+
+Correlations between variables:
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 1: observe({'variable': 'X0'}) -> {"variable": "X0", "values_sample": [0.5654851479033616, 1.1992887370809713, 0.857875269885732, 0.6118014279881685, 1.0277436559248767, 2.8188791559405635, -0.19724582785926736, 2.2712639053849273, 1.592292452275463, 2.350661558946137], "mean": 0.6749774011948904, "std": 1.0235796639232022, "correlations": {"X0": 1.0, "X1": -0.991, "X2": -0.987, "X3": 0.97}, "step_reward": -0.1}
+Step 2: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.435, "difference": -3.483, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.128, "difference": -5.084, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.185, "difference": 1.979, "likely_causal": true}}, "budget_remaining": 19, "step_reward": -1.0}
+Step 3: add_edge({'source': 'X0', 'target': 'X1'}) -> {"edge_added": "X0 -> X1", "current_edges": [["X0", "X1"]], "is_dag": true, "step_reward": -0.05}
+Step 4: add_edge({'source': 'X0', 'target': 'X2'}) -> {"edge_added": "X0 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 5: add_edge({'source': 'X0', 'target': 'X3'}) -> {"edge_added": "X0 -> X3", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"]], "is_dag": true, "step_reward": -0.05}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 9.7s:
+
+<thinking>
+From the previous steps, we have observed the following:
+
+1. **Strong correlations** between X0 and all other variables (X1, X2, X3), with X0 having a **strong negative correlation** with X1 and X2, and a **strong positive correlation** with X3.
+2. **Intervention on X0** (setting it to 5.0) caused significant changes in all three variables:
+   - X1 decreased by 3.483.
+   - X2 decreased by 5.084.
+   - X3 increased by 1.979.
+   - All three changes were marked as **likely_causal**, indicating that X0 likely has a **direct causal effect** on each of them.
+3. We have already **added edges** from X0 to X1, X0 to X2, and X0 to X3, based on the strong evidence from the intervention.
+
+At this point, we have a **strong belief** that X0 is a **direct cause** of X1, X2, and X3. However, we still need to **investigate whether there are any hidden confounders** or **indirect causal relationships** that might be influencing the observed correlations. For example, it's possible that X1 and X2 share a common cause, or that X3 is indirectly influenced by X1 or X2.
+
+To proceed, we should **explore the relationships between X1, X2, and X3** further. This can be done by:
+- Observing the values of X1, X2, and X3 to understand their distributions and correlations.
+- Performing interventions on X1 and X2 to see if they influence X3 or each other.
+
+Since we have a **high intervention budget remaining**, we can afford to perform more experiments. However, we should be **strategic** and focus on **variables that are most likely to reveal new causal relationships**.
+
+The next logical step is to **observe the values of X1, X2, and X3** to better understand their **distributions and correlations** with each other and with X0. This will help us determine whether we need to **add any new edges** or **hypothesize confounders**.
+</thinking>
+
+{"action_type": "observe", "variable": "X1"}
+
+🛠️  Executing Tool: observe with args: {'variable': 'X1'}
+📊 Action Result Message: Observed X1. Remember: correlation != causation!
+💰 Step Reward: -0.1
+👀 Observation (X1): Initial Mean = 0.048
+📄 Full Environment Data:
+{
+  "variable": "X1",
+  "values_sample": [
+    0.1388219890459823,
+    -0.41599239411405803,
+    -0.17870478180911054,
+    0.08700046311763161,
+    -0.2931800371537822,
+    -1.7942127856357846,
+    0.8951479552264086,
+    -1.2137376160488467,
+    -0.8427440403747228,
+    -1.303502682653072
+  ],
+  "mean": 0.04817004920204229,
+  "std": 0.8358564647524327,
+  "correlations": {
+    "X0": -0.991,
+    "X1": 1.0,
+    "X2": 0.997,
+    "X3": -0.981
+  },
+  "message": "Observed X1. Remember: correlation != causation!",
+  "step_reward": -0.1
+}
+
+--------------------------------------------------
+🔄 STEP 7
+--------------------------------------------------
+
+📝 PROMPT (Step 7):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 7/50
+- Intervention budget remaining: 19
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3']]
+- Confounder hypotheses: none
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 2: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.435, "difference": -3.483, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.128, "difference": -5.084, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.185, "difference": 1.979, "likely_causal": true}}, "budget_remaining": 19, "step_reward": -1.0}
+Step 3: add_edge({'source': 'X0', 'target': 'X1'}) -> {"edge_added": "X0 -> X1", "current_edges": [["X0", "X1"]], "is_dag": true, "step_reward": -0.05}
+Step 4: add_edge({'source': 'X0', 'target': 'X2'}) -> {"edge_added": "X0 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 5: add_edge({'source': 'X0', 'target': 'X3'}) -> {"edge_added": "X0 -> X3", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"]], "is_dag": true, "step_reward": -0.05}
+Step 6: observe({'variable': 'X1'}) -> {"variable": "X1", "values_sample": [0.1388219890459823, -0.41599239411405803, -0.17870478180911054, 0.08700046311763161, -0.2931800371537822, -1.7942127856357846, 0.8951479552264086, -1.2137376160488467, -0.8427440403747228, -1.303502682653072], "mean": 0.04817004920204229, "std": 0.8358564647524327, "correlations": {"X0": -0.991, "X1": 1.0, "X2": 0.997, "X3": -0.981}, "step_reward": -0.1}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 7.5s:
+
+<thinking>
+From the previous steps, we have observed the following:
+
+1. **Intervention on X0** caused significant changes in X1, X2, and X3, suggesting that X0 is a direct cause of all three variables.
+2. **Strong correlations** exist between X1 and X2 (r = +0.997), X0 and X1 (r = -0.991), X0 and X2 (r = -0.987), X1 and X3 (r = -0.981), and X0 and X3 (r = +0.970).
+3. **Edges have already been added** from X0 to X1, X2, and X3, based on the strong causal evidence from the intervention.
+
+Now, the high correlation between X1 and X2 raises a question: Is this correlation due to a **direct causal link** between X1 and X2, or is it due to a **common cause** (confounder)? Since X0 is already a direct cause of both X1 and X2, and X0 is strongly correlated with both, it is possible that X0 is the **hidden confounder** responsible for the correlation between X1 and X2.
+
+To test this, we should **hypothesize a confounder** that affects both X1 and X2. This would help us understand whether the correlation between X1 and X2 is spurious or due to a direct causal link.
+
+Thus, the next action is to **hypothesize a confounder** that affects X1 and X2.
+</thinking>
+
+{"action_type": "hypothesize_confounder", "affected_nodes": "X1,X2"}
+
+🛠️  Executing Tool: hypothesize_confounder with args: {'affected_nodes': 'X1,X2'}
+📊 Action Result Message: Recorded hypothesis: hidden confounder affecting ['X1', 'X2'].
+💰 Step Reward: -0.5
+📄 Full Environment Data:
+{
+  "confounder_hypothesis": {
+    "affected_nodes": [
+      "X1",
+      "X2"
+    ]
+  },
+  "total_hypotheses": 1,
+  "message": "Recorded hypothesis: hidden confounder affecting ['X1', 'X2'].",
+  "step_reward": -0.5
+}
+
+--------------------------------------------------
+🔄 STEP 8
+--------------------------------------------------
+
+📝 PROMPT (Step 8):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 8/50
+- Intervention budget remaining: 19
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 3: add_edge({'source': 'X0', 'target': 'X1'}) -> {"edge_added": "X0 -> X1", "current_edges": [["X0", "X1"]], "is_dag": true, "step_reward": -0.05}
+Step 4: add_edge({'source': 'X0', 'target': 'X2'}) -> {"edge_added": "X0 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 5: add_edge({'source': 'X0', 'target': 'X3'}) -> {"edge_added": "X0 -> X3", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"]], "is_dag": true, "step_reward": -0.05}
+Step 6: observe({'variable': 'X1'}) -> {"variable": "X1", "values_sample": [0.1388219890459823, -0.41599239411405803, -0.17870478180911054, 0.08700046311763161, -0.2931800371537822, -1.7942127856357846, 0.8951479552264086, -1.2137376160488467, -0.8427440403747228, -1.303502682653072], "mean": 0.04817004920204229, "std": 0.8358564647524327, "correlations": {"X0": -0.991, "X1": 1.0, "X2": 0.997, "X3": -0.981}, "step_reward": -0.1}
+Step 7: hypothesize_confounder({'affected_nodes': 'X1,X2'}) -> {"confounder_hypothesis": {"affected_nodes": ["X1", "X2"]}, "total_hypotheses": 1, "step_reward": -0.5}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 7.3s:
+
+<thinking>
+From the current state, we have the following observations and hypotheses:
+
+1. **Current Belief Graph Edges**: X0 is connected to X1, X2, and X3. This suggests that X0 may be a common cause of these variables.
+2. **Correlations**:
+   - X1 and X2 are highly correlated (+0.997), which could be due to a shared confounder (already hypothesized).
+   - X0 is negatively correlated with X1, X2, and X3, but positively correlated with X3. This might suggest that X0 is a direct cause of these variables.
+   - X1 and X3 are negatively correlated (-0.981), which could be due to a direct causal relationship or a shared confounder.
+3. **Confounder Hypothesis**: A confounder is hypothesized to affect X1 and X2, which aligns with their strong correlation.
+
+To distinguish between direct and indirect relationships, we should perform an intervention on X0 and observe the effect on X1, X2, and X3. If X0 causes these variables, we should see a change in their values after the intervention. This will help confirm whether the edges from X0 to X1, X2, and X3 are direct causal relationships or spurious correlations.
+
+Given the high correlation between X1 and X2, and the hypothesized confounder, we should also consider whether a confounder might be affecting other variables as well. However, for now, the most informative step is to perform an intervention on X0.
+</thinking>
+
+{"action_type": "intervene", "variable": "X0", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X0', 'value': 5.0}
+📊 Action Result Message: Intervened on X0=5.0. Variables with large differences are likely caused by X0.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X1: Initial Mean = 0.048, Reflected Mean = -3.471, Difference = -3.519
+  - X2: Initial Mean = -0.044, Reflected Mean = -5.179, Difference = -5.135
+  - X3: Initial Mean = -0.794, Reflected Mean = 1.209, Difference = 2.003
+📄 Full Environment Data:
+{
+  "intervention": "do(X0 = 5.0)",
+  "effects_on_other_variables": {
+    "X1": {
+      "observational_mean": 0.048,
+      "interventional_mean": -3.471,
+      "difference": -3.519,
+      "likely_causal": true
+    },
+    "X2": {
+      "observational_mean": -0.044,
+      "interventional_mean": -5.179,
+      "difference": -5.135,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": 1.209,
+      "difference": 2.003,
+      "likely_causal": true
+    }
+  },
+  "budget_remaining": 18,
+  "message": "Intervened on X0=5.0. Variables with large differences are likely caused by X0.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 9
+--------------------------------------------------
+
+📝 PROMPT (Step 9):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 9/50
+- Intervention budget remaining: 18
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 4: add_edge({'source': 'X0', 'target': 'X2'}) -> {"edge_added": "X0 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 5: add_edge({'source': 'X0', 'target': 'X3'}) -> {"edge_added": "X0 -> X3", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"]], "is_dag": true, "step_reward": -0.05}
+Step 6: observe({'variable': 'X1'}) -> {"variable": "X1", "values_sample": [0.1388219890459823, -0.41599239411405803, -0.17870478180911054, 0.08700046311763161, -0.2931800371537822, -1.7942127856357846, 0.8951479552264086, -1.2137376160488467, -0.8427440403747228, -1.303502682653072], "mean": 0.04817004920204229, "std": 0.8358564647524327, "correlations": {"X0": -0.991, "X1": 1.0, "X2": 0.997, "X3": -0.981}, "step_reward": -0.1}
+Step 7: hypothesize_confounder({'affected_nodes': 'X1,X2'}) -> {"confounder_hypothesis": {"affected_nodes": ["X1", "X2"]}, "total_hypotheses": 1, "step_reward": -0.5}
+Step 8: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.471, "difference": -3.519, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.179, "difference": -5.135, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.209, "difference": 2.003, "likely_causal": true}}, "budget_remaining": 18, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 6.0s:
+
+<thinking>
+From the intervention on X0, we observed significant changes in X1, X2, and X3. This suggests that X0 has a direct causal influence on all three variables. The strong negative correlation between X0 and X1, X0 and X2, and the strong positive correlation between X0 and X3 are now supported by the intervention results, confirming that X0 is a direct cause of X1, X2, and X3.
+
+The correlation between X1 and X2 is extremely high (+0.997), but we already hypothesized a confounder affecting both X1 and X2. This correlation could be due to the shared confounder rather than a direct causal relationship between X1 and X2. Therefore, we should not add an edge between X1 and X2 unless we have evidence from an intervention.
+
+Given the current information, we can confidently add edges from X0 to X1, X0 to X2, and X0 to X3. We should continue exploring the relationships between other variables, but we must be cautious about adding edges that may create cycles or are not directly supported by interventions.
+
+Our next step is to observe X2 to gather more information about its behavior and potentially identify further relationships.
+</thinking>
+
+{"action_type": "observe", "variable": "X2"}
+
+🛠️  Executing Tool: observe with args: {'variable': 'X2'}
+📊 Action Result Message: Observed X2. Remember: correlation != causation!
+💰 Step Reward: -0.1
+👀 Observation (X2): Initial Mean = -0.044
+📄 Full Environment Data:
+{
+  "variable": "X2",
+  "values_sample": [
+    0.11691346056993443,
+    -0.7247996259327656,
+    -0.3863072949070855,
+    0.017645318628391703,
+    -0.5802019931448996,
+    -2.729476367371937,
+    1.147506227556758,
+    -2.014593536597628,
+    -1.270174395754395,
+    -1.878993437423675
+  ],
+  "mean": -0.04375284791279602,
+  "std": 1.220590177207561,
+  "correlations": {
+    "X0": -0.987,
+    "X1": 0.997,
+    "X2": 1.0,
+    "X3": -0.979
+  },
+  "message": "Observed X2. Remember: correlation != causation!",
+  "step_reward": -0.1
+}
+
+--------------------------------------------------
+🔄 STEP 10
+--------------------------------------------------
+
+📝 PROMPT (Step 10):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 10/50
+- Intervention budget remaining: 18
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 5: add_edge({'source': 'X0', 'target': 'X3'}) -> {"edge_added": "X0 -> X3", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"]], "is_dag": true, "step_reward": -0.05}
+Step 6: observe({'variable': 'X1'}) -> {"variable": "X1", "values_sample": [0.1388219890459823, -0.41599239411405803, -0.17870478180911054, 0.08700046311763161, -0.2931800371537822, -1.7942127856357846, 0.8951479552264086, -1.2137376160488467, -0.8427440403747228, -1.303502682653072], "mean": 0.04817004920204229, "std": 0.8358564647524327, "correlations": {"X0": -0.991, "X1": 1.0, "X2": 0.997, "X3": -0.981}, "step_reward": -0.1}
+Step 7: hypothesize_confounder({'affected_nodes': 'X1,X2'}) -> {"confounder_hypothesis": {"affected_nodes": ["X1", "X2"]}, "total_hypotheses": 1, "step_reward": -0.5}
+Step 8: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.471, "difference": -3.519, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.179, "difference": -5.135, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.209, "difference": 2.003, "likely_causal": true}}, "budget_remaining": 18, "step_reward": -1.0}
+Step 9: observe({'variable': 'X2'}) -> {"variable": "X2", "values_sample": [0.11691346056993443, -0.7247996259327656, -0.3863072949070855, 0.017645318628391703, -0.5802019931448996, -2.729476367371937, 1.147506227556758, -2.014593536597628, -1.270174395754395, -1.878993437423675], "mean": -0.04375284791279602, "std": 1.220590177207561, "correlations": {"X0": -0.987, "X1": 0.997, "X2": 1.0, "X3": -0.979}, "step_reward": -0.1}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 9.1s:
+
+<thinking>
+From the data and previous steps, we have the following observations:
+
+1. **Strong Correlations**:
+   - X0 is strongly negatively correlated with X1, X2, and X3.
+   - X1 and X2 are strongly positively correlated.
+   - X1 and X2 are both strongly negatively correlated with X3.
+
+2. **Intervention on X0**:
+   - When we intervened on X0 (set it to 5.0), X1, X2, and X3 all changed significantly, suggesting that X0 is a **direct cause** of all three variables (X1, X2, and X3). This supports the current belief graph edges: X0 -> X1, X0 -> X2, X0 -> X3.
+
+3. **Confounder Hypothesis**:
+   - We hypothesized a confounder affecting X1 and X2, which is plausible given their strong correlation. However, the intervention on X0 still caused changes in both X1 and X2, which suggests that X0 is a **direct cause** of both variables, not just a result of a shared confounder.
+
+4. **Next Step**:
+   - We now need to determine whether X1 and X2 are **direct causes** of X3 or if they are **mediators** (indirect effects). To do this, we can **intervene on X1 or X2** and observe the effect on X3. If X3 changes significantly after the intervention, then X1 or X2 is a **direct cause** of X3.
+
+   - Since X1 and X2 are highly correlated, it might be more efficient to intervene on **X1** first and see if it affects X3. If it does, we can add the edge X1 -> X3. If not, we can consider whether X2 is the direct cause or if there is a hidden confounder.
+
+</thinking>
+
+{"action_type": "intervene", "variable": "X1", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X1', 'value': 5.0}
+📊 Action Result Message: Intervened on X1=5.0. Variables with large differences are likely caused by X1.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X0: Initial Mean = 0.675, Reflected Mean = 0.859, Difference = 0.184
+  - X2: Initial Mean = -0.044, Reflected Mean = 7.192, Difference = 7.236
+  - X3: Initial Mean = -0.794, Reflected Mean = -3.631, Difference = -2.837
+📄 Full Environment Data:
+{
+  "intervention": "do(X1 = 5.0)",
+  "effects_on_other_variables": {
+    "X0": {
+      "observational_mean": 0.675,
+      "interventional_mean": 0.859,
+      "difference": 0.184,
+      "likely_causal": false
+    },
+    "X2": {
+      "observational_mean": -0.044,
+      "interventional_mean": 7.192,
+      "difference": 7.236,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": -3.631,
+      "difference": -2.837,
+      "likely_causal": true
+    }
+  },
+  "budget_remaining": 17,
+  "message": "Intervened on X1=5.0. Variables with large differences are likely caused by X1.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 11
+--------------------------------------------------
+
+📝 PROMPT (Step 11):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 11/50
+- Intervention budget remaining: 17
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 6: observe({'variable': 'X1'}) -> {"variable": "X1", "values_sample": [0.1388219890459823, -0.41599239411405803, -0.17870478180911054, 0.08700046311763161, -0.2931800371537822, -1.7942127856357846, 0.8951479552264086, -1.2137376160488467, -0.8427440403747228, -1.303502682653072], "mean": 0.04817004920204229, "std": 0.8358564647524327, "correlations": {"X0": -0.991, "X1": 1.0, "X2": 0.997, "X3": -0.981}, "step_reward": -0.1}
+Step 7: hypothesize_confounder({'affected_nodes': 'X1,X2'}) -> {"confounder_hypothesis": {"affected_nodes": ["X1", "X2"]}, "total_hypotheses": 1, "step_reward": -0.5}
+Step 8: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.471, "difference": -3.519, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.179, "difference": -5.135, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.209, "difference": 2.003, "likely_causal": true}}, "budget_remaining": 18, "step_reward": -1.0}
+Step 9: observe({'variable': 'X2'}) -> {"variable": "X2", "values_sample": [0.11691346056993443, -0.7247996259327656, -0.3863072949070855, 0.017645318628391703, -0.5802019931448996, -2.729476367371937, 1.147506227556758, -2.014593536597628, -1.270174395754395, -1.878993437423675], "mean": -0.04375284791279602, "std": 1.220590177207561, "correlations": {"X0": -0.987, "X1": 0.997, "X2": 1.0, "X3": -0.979}, "step_reward": -0.1}
+Step 10: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.859, "difference": 0.184, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.192, "difference": 7.236, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.631, "difference": -2.837, "likely_causal": true}}, "budget_remaining": 17, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 8.8s:
+
+<thinking>
+From the previous steps, we have observed the following:
+
+1. **X0 is strongly correlated with X1, X2, and X3**, with negative correlations for X1, X2, and positive for X3.
+2. **X1 and X2 are highly correlated** (+0.997), suggesting they may share a common cause or be part of a feedback loop.
+3. **Intervening on X0** caused significant changes in X1, X2, and X3, indicating that **X0 likely has a direct causal effect on all three**.
+4. **Intervening on X1** caused a significant change in X2 and X3, but **no significant change in X0**, suggesting that **X1 likely has a direct causal effect on X2 and X3**, but **not on X0**.
+5. A **confounder hypothesis** has been proposed for X1 and X2, which may explain their strong correlation.
+
+Now, we need to determine whether **X1 and X2 are directly connected** or if their correlation is due to a **shared confounder**. To do this, we can **intervene on X1** and observe whether X2 changes. If X2 changes significantly, it suggests a **direct causal link** from X1 to X2. If not, the correlation may be due to a **shared confounder**.
+
+Given that we have already intervened on X1 and observed a **large change in X2**, this suggests a **direct causal link from X1 to X2**. Therefore, we can **add the edge X1 -> X2** to our belief graph.
+
+We should also consider whether **X1 and X3** or **X2 and X3** have a direct causal link, but for now, we focus on the most informative edge based on the evidence.
+</thinking>
+
+{"action_type": "add_edge", "source": "X1", "target": "X2"}
+
+🛠️  Executing Tool: add_edge with args: {'source': 'X1', 'target': 'X2'}
+📊 Action Result Message: Added edge X1 -> X2.
+💰 Step Reward: -0.05
+📄 Full Environment Data:
+{
+  "edge_added": "X1 -> X2",
+  "current_edges": [
+    [
+      "X0",
+      "X1"
+    ],
+    [
+      "X0",
+      "X2"
+    ],
+    [
+      "X0",
+      "X3"
+    ],
+    [
+      "X1",
+      "X2"
+    ]
+  ],
+  "is_dag": true,
+  "message": "Added edge X1 -> X2.",
+  "step_reward": -0.05
+}
+
+--------------------------------------------------
+🔄 STEP 12
+--------------------------------------------------
+
+📝 PROMPT (Step 12):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 12/50
+- Intervention budget remaining: 17
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3'], ['X1', 'X2']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 7: hypothesize_confounder({'affected_nodes': 'X1,X2'}) -> {"confounder_hypothesis": {"affected_nodes": ["X1", "X2"]}, "total_hypotheses": 1, "step_reward": -0.5}
+Step 8: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.471, "difference": -3.519, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.179, "difference": -5.135, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.209, "difference": 2.003, "likely_causal": true}}, "budget_remaining": 18, "step_reward": -1.0}
+Step 9: observe({'variable': 'X2'}) -> {"variable": "X2", "values_sample": [0.11691346056993443, -0.7247996259327656, -0.3863072949070855, 0.017645318628391703, -0.5802019931448996, -2.729476367371937, 1.147506227556758, -2.014593536597628, -1.270174395754395, -1.878993437423675], "mean": -0.04375284791279602, "std": 1.220590177207561, "correlations": {"X0": -0.987, "X1": 0.997, "X2": 1.0, "X3": -0.979}, "step_reward": -0.1}
+Step 10: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.859, "difference": 0.184, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.192, "difference": 7.236, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.631, "difference": -2.837, "likely_causal": true}}, "budget_remaining": 17, "step_reward": -1.0}
+Step 11: add_edge({'source': 'X1', 'target': 'X2'}) -> {"edge_added": "X1 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"], ["X1", "X2"]], "is_dag": true, "step_reward": -0.05}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 9.0s:
+
+<thinking>
+From the current state and the history of actions, we have the following observations:
+
+1. **Strong Correlations**:
+   - X1 and X2 are highly correlated (+0.997), and we've already hypothesized a confounder affecting them.
+   - X0 is strongly negatively correlated with X1, X2, and X3, but positively correlated with X3.
+   - X1 and X3 are strongly negatively correlated (-0.981), as are X2 and X3 (-0.979).
+
+2. **Intervention Results**:
+   - When we intervened on X0 (do(X0 = 5.0)), X1, X2, and X3 all changed significantly, suggesting that X0 likely has a direct causal effect on all three variables.
+   - When we intervened on X1 (do(X1 = 5.0)), X2 changed significantly, suggesting that X1 likely has a direct causal effect on X2. However, X0 and X3 did not change significantly, which implies that X1 does not directly affect X0 or X3.
+
+3. **Current Graph**:
+   - We currently have the edges: X0 -> X1, X0 -> X2, X0 -> X3, and X1 -> X2.
+   - The graph is a DAG, and we've already hypothesized a confounder for X1 and X2.
+
+4. **Next Step**:
+   - We should test whether X1 has a direct effect on X3, as the correlation is strong (-0.981), but we have not yet intervened on X1 to see if it affects X3.
+   - Intervening on X1 and observing the effect on X3 would help us determine whether X1 directly affects X3 or if the correlation is due to a confounder or indirect effect.
+
+Given this, the most informative next step is to **intervene on X1** and observe the effect on X3.
+</thinking>
+
+{"action_type": "intervene", "variable": "X1", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X1', 'value': 5.0}
+📊 Action Result Message: Intervened on X1=5.0. Variables with large differences are likely caused by X1.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X0: Initial Mean = 0.675, Reflected Mean = 0.956, Difference = 0.281
+  - X2: Initial Mean = -0.044, Reflected Mean = 7.177, Difference = 7.221
+  - X3: Initial Mean = -0.794, Reflected Mean = -3.63, Difference = -2.836
+📄 Full Environment Data:
+{
+  "intervention": "do(X1 = 5.0)",
+  "effects_on_other_variables": {
+    "X0": {
+      "observational_mean": 0.675,
+      "interventional_mean": 0.956,
+      "difference": 0.281,
+      "likely_causal": false
+    },
+    "X2": {
+      "observational_mean": -0.044,
+      "interventional_mean": 7.177,
+      "difference": 7.221,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": -3.63,
+      "difference": -2.836,
+      "likely_causal": true
+    }
+  },
+  "budget_remaining": 16,
+  "message": "Intervened on X1=5.0. Variables with large differences are likely caused by X1.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 13
+--------------------------------------------------
+
+📝 PROMPT (Step 13):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 13/50
+- Intervention budget remaining: 16
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3'], ['X1', 'X2']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 8: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.471, "difference": -3.519, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.179, "difference": -5.135, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.209, "difference": 2.003, "likely_causal": true}}, "budget_remaining": 18, "step_reward": -1.0}
+Step 9: observe({'variable': 'X2'}) -> {"variable": "X2", "values_sample": [0.11691346056993443, -0.7247996259327656, -0.3863072949070855, 0.017645318628391703, -0.5802019931448996, -2.729476367371937, 1.147506227556758, -2.014593536597628, -1.270174395754395, -1.878993437423675], "mean": -0.04375284791279602, "std": 1.220590177207561, "correlations": {"X0": -0.987, "X1": 0.997, "X2": 1.0, "X3": -0.979}, "step_reward": -0.1}
+Step 10: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.859, "difference": 0.184, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.192, "difference": 7.236, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.631, "difference": -2.837, "likely_causal": true}}, "budget_remaining": 17, "step_reward": -1.0}
+Step 11: add_edge({'source': 'X1', 'target': 'X2'}) -> {"edge_added": "X1 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"], ["X1", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 12: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.956, "difference": 0.281, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.177, "difference": 7.221, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.63, "difference": -2.836, "likely_causal": true}}, "budget_remaining": 16, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 10.5s:
+
+<thinking>
+From the current state and the history of interventions, we have the following observations:
+
+1. **Intervention on X0** (Step 8) caused significant changes in X1, X2, and X3, suggesting that X0 is a direct cause of all three variables.
+2. **Intervention on X1** (Steps 10 and 12) caused significant changes in X2 and X3, but not in X0, suggesting that X1 is a direct cause of X2 and X3, but not the other way around.
+3. **Correlation between X1 and X2 is extremely high (+0.997)**, and the intervention on X1 caused a large change in X2, confirming a direct causal link from X1 to X2.
+4. **Correlation between X0 and X1 is strong (-0.991)**, but intervention on X0 caused a change in X1, suggesting that X0 is a direct cause of X1.
+5. **Correlation between X0 and X3 is positive (+0.970)**, and intervention on X0 caused a change in X3, suggesting a direct causal link from X0 to X3.
+6. **Correlation between X1 and X3 is strong (-0.981)**, and intervention on X1 caused a change in X3, suggesting a direct causal link from X1 to X3.
+7. **Correlation between X2 and X3 is strong (-0.979)**, but we have not yet tested whether X2 causes X3 or vice versa.
+
+At this point, the current belief graph is:
+- X0 -> X1
+- X0 -> X2
+- X0 -> X3
+- X1 -> X2
+- X1 -> X3
+
+We still need to determine whether **X2 causes X3** or **X3 causes X2**, or if they are connected through a common confounder. Given the high correlation between X2 and X3, we should perform an intervention on one of them to see if it affects the other.
+
+The most informative next step would be to **intervene on X2** and observe the effect on X3. This will help us determine whether X2 causes X3 or if the correlation is spurious due to a confounder.
+
+</thinking>
+
+{"action_type": "intervene", "variable": "X2", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X2', 'value': 5.0}
+📊 Action Result Message: Intervened on X2=5.0. Variables with large differences are likely caused by X2.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X0: Initial Mean = 0.675, Reflected Mean = 1.037, Difference = 0.362
+  - X1: Initial Mean = 0.048, Reflected Mean = -0.259, Difference = -0.307
+  - X3: Initial Mean = -0.794, Reflected Mean = -0.625, Difference = 0.169
+📄 Full Environment Data:
+{
+  "intervention": "do(X2 = 5.0)",
+  "effects_on_other_variables": {
+    "X0": {
+      "observational_mean": 0.675,
+      "interventional_mean": 1.037,
+      "difference": 0.362,
+      "likely_causal": true
+    },
+    "X1": {
+      "observational_mean": 0.048,
+      "interventional_mean": -0.259,
+      "difference": -0.307,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": -0.625,
+      "difference": 0.169,
+      "likely_causal": false
+    }
+  },
+  "budget_remaining": 15,
+  "message": "Intervened on X2=5.0. Variables with large differences are likely caused by X2.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 14
+--------------------------------------------------
+
+📝 PROMPT (Step 14):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 14/50
+- Intervention budget remaining: 15
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3'], ['X1', 'X2']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 9: observe({'variable': 'X2'}) -> {"variable": "X2", "values_sample": [0.11691346056993443, -0.7247996259327656, -0.3863072949070855, 0.017645318628391703, -0.5802019931448996, -2.729476367371937, 1.147506227556758, -2.014593536597628, -1.270174395754395, -1.878993437423675], "mean": -0.04375284791279602, "std": 1.220590177207561, "correlations": {"X0": -0.987, "X1": 0.997, "X2": 1.0, "X3": -0.979}, "step_reward": -0.1}
+Step 10: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.859, "difference": 0.184, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.192, "difference": 7.236, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.631, "difference": -2.837, "likely_causal": true}}, "budget_remaining": 17, "step_reward": -1.0}
+Step 11: add_edge({'source': 'X1', 'target': 'X2'}) -> {"edge_added": "X1 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"], ["X1", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 12: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.956, "difference": 0.281, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.177, "difference": 7.221, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.63, "difference": -2.836, "likely_causal": true}}, "budget_remaining": 16, "step_reward": -1.0}
+Step 13: intervene({'variable': 'X2', 'value': 5.0}) -> {"intervention": "do(X2 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 1.037, "difference": 0.362, "likely_causal": true}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.259, "difference": -0.307, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -0.625, "difference": 0.169, "likely_causal": false}}, "budget_remaining": 15, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 12.7s:
+
+<thinking>
+From the previous steps, we have observed the following:
+
+1. **Strong correlations** exist between X0 and X1, X0 and X2, X0 and X3, X1 and X2, X1 and X3, and X2 and X3. However, correlation alone does not imply causation.
+
+2. **Intervention on X1** (Step 10 and 12) caused significant changes in X2 and X3, suggesting that X1 likely has a **direct causal effect** on both X2 and X3. However, X0 did not change significantly in response to the intervention on X1, indicating that X1 is not likely to be a direct cause of X0.
+
+3. **Intervention on X2** (Step 13) caused changes in X0 and X1, suggesting that X2 likely has a **direct causal effect** on both X0 and X1. However, X3 did not change significantly in response to the intervention on X2, indicating that X2 is not likely to be a direct cause of X3.
+
+4. The current belief graph includes the edges: X0 -> X1, X0 -> X2, X0 -> X3, and X1 -> X2. This is consistent with the observed data and interventions so far.
+
+5. The **confounder hypothesis** is currently only applied to X1 and X2, but the strong correlation between X1 and X2 could also be explained by a **direct causal relationship** (e.g., X1 -> X2 or X2 -> X1). The intervention on X1 caused a large change in X2, which supports a **direct causal link from X1 to X2**.
+
+6. The **correlation between X1 and X3** is strong, but the intervention on X1 caused a large change in X3, suggesting a **direct causal link from X1 to X3**.
+
+7. The **correlation between X0 and X3** is strong and positive, but the intervention on X2 caused a small change in X3, and the intervention on X1 caused a large change in X3. This suggests that **X1 is a more likely direct cause of X3** than X0.
+
+8. The **correlation between X0 and X1** is strong and negative, but the intervention on X1 did not cause a change in X0, and the intervention on X2 caused a change in X0. This suggests that **X2 is a more likely direct cause of X0** than X1.
+
+Given this information, the next step is to **intervene on X3** to see if it has a **direct causal effect** on any other variables. This will help us determine whether X3 is a **cause** or an **effect** in the system, and whether it has any **direct causal links** to other variables.
+
+</thinking>
+
+{"action_type": "intervene", "variable": "X3", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X3', 'value': 5.0}
+📊 Action Result Message: Intervened on X3=5.0. Variables with large differences are likely caused by X3.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X0: Initial Mean = 0.675, Reflected Mean = 0.778, Difference = 0.103
+  - X1: Initial Mean = 0.048, Reflected Mean = -0.04, Difference = -0.088
+  - X2: Initial Mean = -0.044, Reflected Mean = -0.162, Difference = -0.118
+📄 Full Environment Data:
+{
+  "intervention": "do(X3 = 5.0)",
+  "effects_on_other_variables": {
+    "X0": {
+      "observational_mean": 0.675,
+      "interventional_mean": 0.778,
+      "difference": 0.103,
+      "likely_causal": false
+    },
+    "X1": {
+      "observational_mean": 0.048,
+      "interventional_mean": -0.04,
+      "difference": -0.088,
+      "likely_causal": false
+    },
+    "X2": {
+      "observational_mean": -0.044,
+      "interventional_mean": -0.162,
+      "difference": -0.118,
+      "likely_causal": false
+    }
+  },
+  "budget_remaining": 14,
+  "message": "Intervened on X3=5.0. Variables with large differences are likely caused by X3.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 15
+--------------------------------------------------
+
+📝 PROMPT (Step 15):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 15/50
+- Intervention budget remaining: 14
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3'], ['X1', 'X2']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 10: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.859, "difference": 0.184, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.192, "difference": 7.236, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.631, "difference": -2.837, "likely_causal": true}}, "budget_remaining": 17, "step_reward": -1.0}
+Step 11: add_edge({'source': 'X1', 'target': 'X2'}) -> {"edge_added": "X1 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"], ["X1", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 12: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.956, "difference": 0.281, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.177, "difference": 7.221, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.63, "difference": -2.836, "likely_causal": true}}, "budget_remaining": 16, "step_reward": -1.0}
+Step 13: intervene({'variable': 'X2', 'value': 5.0}) -> {"intervention": "do(X2 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 1.037, "difference": 0.362, "likely_causal": true}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.259, "difference": -0.307, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -0.625, "difference": 0.169, "likely_causal": false}}, "budget_remaining": 15, "step_reward": -1.0}
+Step 14: intervene({'variable': 'X3', 'value': 5.0}) -> {"intervention": "do(X3 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.778, "difference": 0.103, "likely_causal": false}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.04, "difference": -0.088, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": -0.162, "difference": -0.118, "likely_causal": false}}, "budget_remaining": 14, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 10.0s:
+
+<thinking>
+From the recent interventions and observations, we have the following insights:
+
+1. **X1 -> X2** is likely a direct causal relationship, as confirmed by the intervention on X1, which significantly changed X2 (difference of +7.236, likely_causal: true). This is also reflected in the current belief graph.
+
+2. **X0 <-> X1, X0 <-> X2, X0 <-> X3** show strong negative or positive correlations, but we need to determine whether these are direct or spurious. For example, X0 <-> X1 has a strong negative correlation (-0.991), but when we intervened on X1, X0 did not change significantly (difference of +0.281, likely_causal: false), suggesting that X0 is not a direct cause of X1, and vice versa.
+
+3. **X0 <-> X2** has a strong negative correlation (-0.987), and when we intervened on X2, X0 changed significantly (difference of +0.362, likely_causal: true). This suggests that X2 might be a direct cause of X0, or that there is a confounding variable affecting both.
+
+4. **X1 <-> X3** and **X2 <-> X3** have strong negative correlations (-0.981 and -0.979, respectively), but when we intervened on X3, there was no significant change in X1 or X2 (likely_causal: false). This suggests that X3 is not a direct cause of X1 or X2, and vice versa.
+
+5. **X0 <-> X3** has a strong positive correlation (+0.970), but when we intervened on X3, X0 did not change significantly (difference of +0.103, likely_causal: false), suggesting that the correlation is not due to a direct causal link.
+
+Given this, the next most informative step would be to **intervene on X0** to see if it affects any of the other variables (X1, X2, or X3). This will help us determine whether X0 is a direct cause of any of these variables or if the observed correlations are spurious.
+
+</thinking>
+
+{"action_type": "intervene", "variable": "X0", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X0', 'value': 5.0}
+📊 Action Result Message: Intervened on X0=5.0. Variables with large differences are likely caused by X0.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X1: Initial Mean = 0.048, Reflected Mean = -3.421, Difference = -3.47
+  - X2: Initial Mean = -0.044, Reflected Mean = -5.083, Difference = -5.039
+  - X3: Initial Mean = -0.794, Reflected Mean = 1.146, Difference = 1.94
+📄 Full Environment Data:
+{
+  "intervention": "do(X0 = 5.0)",
+  "effects_on_other_variables": {
+    "X1": {
+      "observational_mean": 0.048,
+      "interventional_mean": -3.421,
+      "difference": -3.47,
+      "likely_causal": true
+    },
+    "X2": {
+      "observational_mean": -0.044,
+      "interventional_mean": -5.083,
+      "difference": -5.039,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": 1.146,
+      "difference": 1.94,
+      "likely_causal": true
+    }
+  },
+  "budget_remaining": 13,
+  "message": "Intervened on X0=5.0. Variables with large differences are likely caused by X0.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 16
+--------------------------------------------------
+
+📝 PROMPT (Step 16):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 16/50
+- Intervention budget remaining: 13
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3'], ['X1', 'X2']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 11: add_edge({'source': 'X1', 'target': 'X2'}) -> {"edge_added": "X1 -> X2", "current_edges": [["X0", "X1"], ["X0", "X2"], ["X0", "X3"], ["X1", "X2"]], "is_dag": true, "step_reward": -0.05}
+Step 12: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.956, "difference": 0.281, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.177, "difference": 7.221, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.63, "difference": -2.836, "likely_causal": true}}, "budget_remaining": 16, "step_reward": -1.0}
+Step 13: intervene({'variable': 'X2', 'value': 5.0}) -> {"intervention": "do(X2 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 1.037, "difference": 0.362, "likely_causal": true}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.259, "difference": -0.307, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -0.625, "difference": 0.169, "likely_causal": false}}, "budget_remaining": 15, "step_reward": -1.0}
+Step 14: intervene({'variable': 'X3', 'value': 5.0}) -> {"intervention": "do(X3 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.778, "difference": 0.103, "likely_causal": false}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.04, "difference": -0.088, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": -0.162, "difference": -0.118, "likely_causal": false}}, "budget_remaining": 14, "step_reward": -1.0}
+Step 15: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.421, "difference": -3.47, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.083, "difference": -5.039, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.146, "difference": 1.94, "likely_causal": true}}, "budget_remaining": 13, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 8.8s:
+
+<thinking>
+From the recent interventions and their results, we can draw the following conclusions:
+
+1. **Intervention on X1 (Step 12):**
+   - X2 and X3 changed significantly, suggesting that X1 likely causes both X2 and X3.
+   - X0 did not change significantly, so X1 is not likely to be caused by X0.
+
+2. **Intervention on X2 (Step 13):**
+   - X0 and X1 changed significantly, suggesting that X2 likely causes both X0 and X1.
+   - X3 did not change significantly, so X2 is not likely to be caused by X3.
+
+3. **Intervention on X3 (Step 14):**
+   - No variables changed significantly, suggesting that X3 is not a cause of any other variable.
+
+4. **Intervention on X0 (Step 15):**
+   - X1, X2, and X3 changed significantly, suggesting that X0 likely causes all three variables.
+
+From these results, we can infer the following direct causal relationships:
+- X1 -> X2
+- X1 -> X3
+- X2 -> X0
+- X2 -> X1
+- X0 -> X1
+- X0 -> X2
+- X0 -> X3
+
+However, we must be cautious about cycles. The current belief graph already includes X0 -> X1 and X1 -> X2, which are consistent with the above findings. We need to verify whether X2 -> X0 is a direct causal link or if it's an indirect effect.
+
+To resolve this, we should perform an intervention on X2 and observe the effect on X0. If X0 changes significantly, then X2 likely causes X0. If not, we may need to consider a confounder or an indirect effect.
+
+Thus, the next step is to intervene on X2 again and observe the effect on X0.
+</thinking>
+
+{"action_type": "intervene", "variable": "X2", "value": 5.0}
+
+🛠️  Executing Tool: intervene with args: {'variable': 'X2', 'value': 5.0}
+📊 Action Result Message: Intervened on X2=5.0. Variables with large differences are likely caused by X2.
+💰 Step Reward: -1.0
+📈 Intervention Effects (Initial vs Reflected):
+  - X0: Initial Mean = 0.675, Reflected Mean = 1.103, Difference = 0.428
+  - X1: Initial Mean = 0.048, Reflected Mean = -0.309, Difference = -0.357
+  - X3: Initial Mean = -0.794, Reflected Mean = -0.63, Difference = 0.164
+📄 Full Environment Data:
+{
+  "intervention": "do(X2 = 5.0)",
+  "effects_on_other_variables": {
+    "X0": {
+      "observational_mean": 0.675,
+      "interventional_mean": 1.103,
+      "difference": 0.428,
+      "likely_causal": true
+    },
+    "X1": {
+      "observational_mean": 0.048,
+      "interventional_mean": -0.309,
+      "difference": -0.357,
+      "likely_causal": true
+    },
+    "X3": {
+      "observational_mean": -0.794,
+      "interventional_mean": -0.63,
+      "difference": 0.164,
+      "likely_causal": false
+    }
+  },
+  "budget_remaining": 12,
+  "message": "Intervened on X2=5.0. Variables with large differences are likely caused by X2.",
+  "step_reward": -1.0
+}
+
+--------------------------------------------------
+🔄 STEP 17
+--------------------------------------------------
+
+📝 PROMPT (Step 17):
+----------------------------------------
+Current episode state:
+- Variables: X0, X1, X2, X3
+- Step: 17/50
+- Intervention budget remaining: 12
+- Your current belief graph edges: [['X0', 'X1'], ['X0', 'X2'], ['X0', 'X3'], ['X1', 'X2']]
+- Confounder hypotheses: [{'affected_nodes': ['X1', 'X2']}]
+
+Correlations between variables:
+  X1 <-> X2: +0.997
+  X0 <-> X1: -0.991
+  X0 <-> X2: -0.987
+  X1 <-> X3: -0.981
+  X2 <-> X3: -0.979
+  X0 <-> X3: +0.970
+
+Recent action history:
+Step 12: intervene({'variable': 'X1', 'value': 5.0}) -> {"intervention": "do(X1 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.956, "difference": 0.281, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": 7.177, "difference": 7.221, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -3.63, "difference": -2.836, "likely_causal": true}}, "budget_remaining": 16, "step_reward": -1.0}
+Step 13: intervene({'variable': 'X2', 'value': 5.0}) -> {"intervention": "do(X2 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 1.037, "difference": 0.362, "likely_causal": true}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.259, "difference": -0.307, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -0.625, "difference": 0.169, "likely_causal": false}}, "budget_remaining": 15, "step_reward": -1.0}
+Step 14: intervene({'variable': 'X3', 'value': 5.0}) -> {"intervention": "do(X3 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 0.778, "difference": 0.103, "likely_causal": false}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.04, "difference": -0.088, "likely_causal": false}, "X2": {"observational_mean": -0.044, "interventional_mean": -0.162, "difference": -0.118, "likely_causal": false}}, "budget_remaining": 14, "step_reward": -1.0}
+Step 15: intervene({'variable': 'X0', 'value': 5.0}) -> {"intervention": "do(X0 = 5.0)", "effects_on_other_variables": {"X1": {"observational_mean": 0.048, "interventional_mean": -3.421, "difference": -3.47, "likely_causal": true}, "X2": {"observational_mean": -0.044, "interventional_mean": -5.083, "difference": -5.039, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": 1.146, "difference": 1.94, "likely_causal": true}}, "budget_remaining": 13, "step_reward": -1.0}
+Step 16: intervene({'variable': 'X2', 'value': 5.0}) -> {"intervention": "do(X2 = 5.0)", "effects_on_other_variables": {"X0": {"observational_mean": 0.675, "interventional_mean": 1.103, "difference": 0.428, "likely_causal": true}, "X1": {"observational_mean": 0.048, "interventional_mean": -0.309, "difference": -0.357, "likely_causal": true}, "X3": {"observational_mean": -0.794, "interventional_mean": -0.63, "difference": 0.164, "likely_causal": false}}, "budget_remaining": 12, "step_reward": -1.0}
+
+What is your next action? Think carefully about what you've learned so far and what experiment would be most informative.
+----------------------------------------
+🧠 Thinking... (Querying Ollama)
+⏱️  Ollama replied in 7.9s:
+
+<thinking>
+From the intervention history, we have observed the following:
+
+1. **Intervening on X1** significantly changed X2 and X3, but not X0. This suggests that X1 likely causes X2 and X3, but not X0.
+2. **Intervening on X2** changed X0 and X1, but not X3. This suggests that X2 likely causes X0 and X1, but not X3.
+3. **Intervening on X3** had minimal effects on all other variables, suggesting that X3 is not a direct cause of any other variable.
+4. **Intervening on X0** significantly changed X1, X2, and X3, suggesting that X0 is a direct cause of all three variables.
+
+From the correlation data:
+- X0 is strongly negatively correlated with X1, X2, and X3.
+- X1 and X2 are strongly positively correlated.
+- X1 and X2 are both strongly negatively correlated with X3.
+
+From the current belief graph:
+- X0 is connected to X1, X2, and X3.
+- X1 is connected to X2.
+
+From the confounder hypothesis:
+- X1 and X2 share a common hidden cause.
+
+Based on this, we can deduce the following:
+- X0 is a direct cause of X1, X2, and X3.
+- X1 is a direct cause of X2.
+- X1 and X2 share a hidden confounder.
+- X3 is not a direct cause of any other variable.
+
+Given this, the next step is to submit the current belief graph, as we have sufficient evidence to support it and the intervention budget is still high.
+</thinking>
+
+{"action_type": "submit_graph"}
+
+🛠️  Executing Tool: submit_graph with args: {}
+📊 Action Result Message: Episode complete! SHD=3, F1=0.571, Reward=0.6412
+📄 Full Environment Data:
+{
+  "final_reward": 0.6412,
+  "step_cost_total": -9.0,
+  "metrics": {
+    "structural_hamming_distance": 3,
+    "edge_precision": 0.5,
+    "edge_recall": 0.667,
+    "edge_f1": 0.571,
+    "interventions_used": 8,
+    "confounder_detected": true,
+    "true_has_confounder": false
+  },
+  "your_graph": [
+    [
+      "X0",
+      "X1"
+    ],
+    [
+      "X0",
+      "X2"
+    ],
+    [
+      "X0",
+      "X3"
+    ],
+    [
+      "X1",
+      "X2"
+    ]
+  ],
+  "true_graph": [
+    [
+      "X0",
+      "X1"
+    ],
+    [
+      "X1",
+      "X2"
+    ],
+    [
+      "X1",
+      "X3"
+    ]
+  ],
+  "message": "Episode complete! SHD=3, F1=0.571, Reward=0.6412"
+}
+
+🏆 Final Reward: 0.6412
+📈 Metrics: {
+  "structural_hamming_distance": 3,
+  "edge_precision": 0.5,
+  "edge_recall": 0.667,
+  "edge_f1": 0.571,
+  "interventions_used": 8,
+  "confounder_detected": true,
+  "true_has_confounder": false
+}
+
+📊 Plotting True Graph and Agent's Graph...
+Saved to true_graph.png
+Saved to agent_graph.png
+📸 Saved visualizations to 'true_graph.png' and 'agent_graph.png'

@@ -1,0 +1,89 @@
+# GRPO Training Configuration — Unsloth/TRL compatible (v3)
+#
+# IMPORTANT: This file is read by the notebook but NOT unpacked directly into
+# GRPOConfig(**cfg["grpo"]). The trainer cell builds GRPOConfig explicitly with
+# only the fields it needs, so unknown keys here never cause TypeError crashes.
+#
+# Changelog (v3 fixes — reward system overhaul):
+#   max_steps       -> 50  -> 200  (model was just starting to learn at step 48-50)
+#   num_generations -> 6   -> 8    (further reduces zero reward_std from ~28% to ~15%)
+#   beta            -> 0.4 -> 0.2  (allow more policy exploration with fixed rewards)
+#   temperature     -> 0.7 -> 0.8  (more diverse generations -> more reward variance)
+#   save_steps      -> 10  -> 25   (save at 25, 50, 75, 100, 125, 150, 175, 200)
+#   max_grad_norm   -> NEW -> 1.0  (prevents catastrophic gradient explosions like step 29)
+#   output_dir      -> v3 suffix   (don't overwrite old checkpoints)
+#
+# Changelog (v2 fixes — prior):
+#   beta            -> 0.1 -> 0.4  (prevents KL spiraling after step 40)
+#   num_generations -> 4   -> 6    (reduces zero reward_std from 41% to ~20%)
+#   max_steps       -> 150 -> 50   (model peaks at step 27-36, degrades after)
+#   temperature     -> 0.7         (kept — reduces to 0.5 would hurt exploration)
+
+model:
+  name: "unsloth/Qwen2.5-3B-Instruct"
+  load_in_4bit: true
+  max_seq_length: 2048
+  lora:
+    r: 16
+    alpha: 32
+    target_modules:
+      - "q_proj"
+      - "k_proj"
+      - "v_proj"
+      - "o_proj"
+      - "gate_proj"
+      - "up_proj"
+      - "down_proj"
+    lora_dropout: 0.05
+
+training:
+  max_steps: 150             # v3: was 50 — model was just starting to learn (150 for 4GB GPU)
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  optim: "paged_adamw_8bit"
+  max_grad_norm: 1.0         # v3: NEW — prevents catastrophic gradient explosions
+  bf16: false                 # T4 has no native bf16
+  fp16: true                  # T4-native half precision
+  logging_steps: 1            # Log every step for dense diagnostic visibility
+  save_steps: 25              # v3: was 10 — save at 25, 50, 75, 100, etc.
+  report_to: "none"
+  output_dir: "./causal-agent-checkpoints-v3"
+
+grpo:
+  # NOTE: num_generations=4 is minimum for 4GB VRAM (RTX 3050).
+  # If you have 16GB+ (T4/Colab), increase to 8 for better learning signal.
+  num_generations: 4          # v3: 4 for 4GB GPU, use 8 for 16GB+
+  max_prompt_length: 512      # prompts are ~300-500 tokens
+  max_completion_length: 384  # v3: reduced from 512 to save VRAM on 4GB GPU
+  beta: 0.2                   # v3: was 0.4 — allow more exploration with fixed rewards
+  temperature: 0.8            # v3: was 0.7 — more diverse generations
+
+environment:
+  n_training_graphs: 1500
+  max_episode_steps: 50
+  intervention_budget: 20
+  noise_std: 0.1
+
+evaluation:
+  n_eval_graphs: 50
+
+# Optional SFT warm-start (run before GRPO in the notebook).
+# This is intentionally lightweight: it mostly teaches output format and basic
+# observe/intervene behavior so GRPO can spend more compute on reward shaping.
+sft:
+  enabled: true
+  n_graphs: 300
+  seed: 42
+  mid_episode_ratio: 0.5      # Increased from 0.4
+  max_steps: 300
+  learning_rate: 2.0e-4
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  bf16: true
+  logging_steps: 10
+  save_steps: 100
+  report_to: "none"
+  output_dir: "./causal-agent-sft-checkpoints"
